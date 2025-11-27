@@ -1,0 +1,31 @@
+{
+  "name": "rag-index",
+  "fields": [
+    { "name": "id", "type": "Edm.String", "key": true, "searchable": false },
+    { "name": "content", "type": "Edm.String", "searchable": true },
+    { "name": "filepath", "type": "Edm.String", "searchable": true, "filterable": true },
+    {
+      "name": "content_vector",
+      "type": "Collection(Edm.Single)",
+      "searchable": false,
+      "filterable": false,
+      "facetable": false,
+      "sortable": false,
+      "vectorSearchDimensions": 3072,
+      "vectorSearchConfiguration": "default"
+    }
+  ],
+  "vectorSearch": {
+    "algorithmConfigurations": [
+      {
+        "name": "default",
+        "kind": "hnsw",
+        "hnswParameters": {
+          "m": 4,
+          "efConstruction": 400,
+          "efSearch": 500
+        }
+      }
+    ]
+  }
+}
